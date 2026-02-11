@@ -1,0 +1,30 @@
+project_name: rate-limiter
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - main: ./cmd/server
+    binary: rate-limiter
+    goos:
+      - linux
+      - windows
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+
+archives:
+  - format: tar.gz
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- .Version }}_
+      {{- .Os }}_
+      {{- .Arch }}
+
+checksum:
+  name_template: 'checksums.txt'
+
+changelog:
+  sort: asc

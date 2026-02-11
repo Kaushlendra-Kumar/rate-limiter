@@ -1,0 +1,39 @@
+server:
+  port: '8080'
+  host: '0.0.0.0'
+  mode: 'debug'
+
+rate_limit:
+  default_limit: 100
+  default_window: 60
+  algorithm: 'sliding_window'
+  ip_limit: 1000
+  ip_window: 60
+  enable_per_user: true
+  enable_per_ip: true
+
+redis:
+  enabled: true
+  host: 'localhost'
+  port: '6379'
+  password: ''
+  db: 0
+  pool_size: 10
+
+auth:
+  enabled: true
+  require_auth: false
+
+tiers:
+  free:
+    limit: 10
+    window_size: 60
+    algorithm: 'sliding_window'
+  pro:
+    limit: 100
+    window_size: 60
+    algorithm: 'sliding_window'
+  enterprise:
+    limit: 1000
+    window_size: 60
+    algorithm: 'token_bucket'

@@ -1,0 +1,51 @@
+{
+  "dashboard": {
+    "title": "Rate Limiter Dashboard",
+    "tags": ["rate-limiter", "monitoring"],
+    "timezone": "browser",
+    "panels": [
+      {
+        "title": "Requests Per Second",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+        "targets": [
+          {
+            "expr": "rate(http_requests_total[1m])",
+            "legendFormat": "{{method}} {{endpoint}}"
+          }
+        ]
+      },
+      {
+        "title": "Rate Limit Block Rate",
+        "type": "stat",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+        "targets": [
+          {
+            "expr": "rate(rate_limit_blocked_total[5m]) / rate(http_requests_total[5m]) * 100"
+          }
+        ]
+      },
+      {
+        "title": "Request Latency (p95)",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+        "targets": [
+          {
+            "expr": "histogram_quantile(0.95, rate(http_request_duration_seconds_bucket[5m]))"
+          }
+        ]
+      },
+      {
+        "title": "Redis Operations",
+        "type": "graph",
+        "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+        "targets": [
+          {
+            "expr": "rate(redis_operations_total[1m])",
+            "legendFormat": "{{operation}}"
+          }
+        ]
+      }
+    ]
+  }
+}

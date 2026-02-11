@@ -1,0 +1,32 @@
+# Git
+.git
+.gitignore
+
+# Tests
+tests/
+*.test
+
+# Documentation
+README.md
+*.md
+
+# IDE
+.vscode
+.idea
+
+# Build artifacts
+*.exe
+*.dll
+*.so
+*.dylib
+
+# Temp files
+tmp/
+*.tmp
+*.log
+
+# Kubernetes
+k8s/
+
+# CI/CD
+.github/
